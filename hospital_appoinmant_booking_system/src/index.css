@@ -1,0 +1,198 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+
+  --surface-page-light: #f8fafc;
+  --surface-page-dark: #0b1120;
+  --surface-card-light: #ffffff;
+  --surface-card-dark: #111a2e;
+  --surface-subtle-light: #eff6ff;
+  --surface-subtle-dark: #172542;
+  --surface-muted-light: #f1f5f9;
+  --surface-muted-dark: #1e293b;
+
+  --text-primary-light: #0f172a;
+  --text-primary-dark: #f1f5f9;
+  --text-secondary-light: #475569;
+  --text-secondary-dark: #94a3b8;
+
+  --border-default-light: #e2e8f0;
+  --border-default-dark: #25334d;
+  --border-input-light: #64748b;
+  --border-input-dark: #64748b;
+
+  --brand-light: #2563eb;
+  --brand-dark: #3b82f6;
+  --brand-hover-light: #1d4ed8;
+  --brand-hover-dark: #60a5fa;
+
+  --surface-page: light-dark(var(--surface-page-light), var(--surface-page-dark));
+  --surface-card: light-dark(var(--surface-card-light), var(--surface-card-dark));
+  --surface-subtle: light-dark(var(--surface-subtle-light), var(--surface-subtle-dark));
+  --surface-muted: light-dark(var(--surface-muted-light), var(--surface-muted-dark));
+  --text-primary: light-dark(var(--text-primary-light), var(--text-primary-dark));
+  --text-secondary: light-dark(var(--text-secondary-light), var(--text-secondary-dark));
+  --border-default: light-dark(var(--border-default-light), var(--border-default-dark));
+  --border-input: light-dark(var(--border-input-light), var(--border-input-dark));
+  --brand: light-dark(var(--brand-light), var(--brand-dark));
+  --brand-hover: light-dark(var(--brand-hover-light), var(--brand-hover-dark));
+
+  --error-color: light-dark(#b91c1c, #fca5a5);
+  --error-bg: light-dark(#fef2f2, #3b1219);
+  --valid-color: light-dark(#15803d, #86efac);
+
+  accent-color: var(--brand);
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) {
+    --surface-page: var(--surface-page-dark);
+    --surface-card: var(--surface-card-dark);
+    --surface-subtle: var(--surface-subtle-dark);
+    --surface-muted: var(--surface-muted-dark);
+    --text-primary: var(--text-primary-dark);
+    --text-secondary: var(--text-secondary-dark);
+    --border-default: var(--border-default-dark);
+    --border-input: var(--border-input-dark);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--surface-page);
+  color: var(--text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mc-card {
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-default);
+}
+
+.mc-subtle {
+  background-color: var(--surface-subtle);
+}
+
+.mc-muted {
+  background-color: var(--surface-muted);
+}
+
+.mc-text-muted {
+  color: var(--text-secondary);
+}
+
+.mc-input {
+  background-color: var(--surface-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border-input);
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-height: 48px;
+}
+
+.mc-input:focus-visible,
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* Validation only after interaction */
+.mc-validated:is(:user-invalid, .user-invalid-fallback) {
+  border-color: var(--error-color);
+  background-color: var(--error-bg);
+}
+
+.mc-validated:is(:user-valid, .user-valid-fallback) {
+  border-color: var(--valid-color);
+}
+
+.mc-error-msg {
+  display: none;
+  color: var(--error-color);
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+}
+
+.mc-validated:is(:user-invalid, .user-invalid-fallback) + .mc-error-msg,
+.mc-field:has(.mc-validated:is(:user-invalid, .user-invalid-fallback)) .mc-error-msg {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+/* Native dialog scroll containment */
+dialog:modal {
+  overscroll-behavior: contain;
+  background-color: var(--surface-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border-default);
+  margin: auto;
+}
+
+dialog::backdrop {
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(4px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Popover toast notifications */
+[popover].mc-toast {
+  inset: auto;
+  margin: 0;
+  background-color: var(--surface-card);
+  color: var(--text-primary);
+  border: 1px solid var(--border-default);
+  transition: opacity 0.2s ease, transform 0.2s ease, display 0.2s ease, overlay 0.2s ease;
+  transition-behavior: allow-discrete;
+}
+
+@starting-style {
+  [popover].mc-toast:is(:popover-open, .\:popover-open) {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [popover].mc-toast {
+    transition: none;
+  }
+}
+
+@supports not selector(:popover-open) {
+  [popover]:not(.\:popover-open) {
+    display: none;
+  }
+}
+
+/* Visually hidden helper */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
